@@ -71,6 +71,12 @@ header.nav.scrolled{background:rgba(251,250,246,.92);backdrop-filter:blur(14px);
 .nav ul{display:flex;gap:var(--s5);list-style:none;margin:0;padding:0}
 .nav ul a{text-decoration:none;color:var(--ink);font-weight:500;font-size:.95rem;padding:6px 2px;background:linear-gradient(var(--terra),var(--terra)) 0 100%/0 2px no-repeat;transition:background-size .3s var(--ease)}
 .nav ul a:hover{background-size:100% 2px}
+.nav ul{background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px}
+.nav ul a{padding:8px 14px;border-radius:999px;background:none;transition:background .2s,color .2s}
+.nav ul a:hover{background:var(--mint)}
+.nav ul a.active{background:var(--forest,#1d6b50);color:#fff}
+.nav ul a[href="#seed"]{font-weight:700}
+@media (max-width:900px){.nav ul{border-radius:0;border:0;border-bottom:1px solid var(--line);padding:var(--s2) 20px var(--s4);gap:0;background:var(--cream)}.nav ul a{border-radius:8px;padding:14px 12px}}
 .nav .right{display:flex;align-items:center;gap:var(--s3)}
 .burger{display:none;background:none;border:2px solid var(--line);border-radius:12px;width:48px;height:48px;cursor:pointer;color:var(--deep);align-items:center;justify-content:center}
 @media(max-width:1020px){
@@ -1408,6 +1414,10 @@ var FQ=[['What is the BioBand?','A small clip-on band, concept stage, that attac
 $('#faq-list').innerHTML=FQ.map(function(q,i){return '<div class="q"><h3><button type="button" aria-expanded="false" aria-controls="fa'+i+'" id="fq'+i+'"><span>'+q[0]+'</span>'+ic('plus')+'</button></h3><div class="a" id="fa'+i+'" role="region" aria-labelledby="fq'+i+'"><div><p>'+q[1]+'</p></div></div></div>'}).join('');
 $('#faq-list').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);document.getElementById(b.getAttribute('aria-controls')).classList.toggle('open',!o)});
 })();
+
+(function(){try{var links=[].slice.call(document.querySelectorAll('#menu a'));var map=links.map(function(a){return [a,document.querySelector(a.getAttribute('href'))]}).filter(function(x){return x[1]});
+function spy(){var cur=null;map.forEach(function(x){if(x[1].getBoundingClientRect().top<=140)cur=x[0]});links.forEach(function(a){a.classList.toggle('active',a===cur);if(a===cur)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+window.addEventListener('scroll',spy,{passive:true});spy()}catch(e){}})();
 </script>
 </body>
 </html>
