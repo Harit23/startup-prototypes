@@ -462,6 +462,53 @@ footer li{margin-bottom:6px}
 .bn-opt input{width:auto;min-height:0;margin-top:3px;accent-color:var(--green)}
 .bn-opt small{display:block;color:var(--muted)}
 @media(prefers-reduced-motion:reduce){.hs-lines .syncl{animation:none!important}}
+/* ===== seed ask ===== */
+.seed-top{display:grid;grid-template-columns:auto 1fr;gap:var(--s5);align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r3);padding:var(--s5);box-shadow:var(--shadow)}
+.seed-big{display:grid;background:var(--deep);color:#fff;border-radius:var(--r2);padding:var(--s4) var(--s5)}
+.seed-big b{font:700 clamp(2rem,5vw,3rem)/1.1 var(--display);color:#fff}.seed-big .small{color:#b9d4c6}
+.fund-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.fund-list button{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr) 7.5rem;gap:var(--s3);align-items:center;width:100%;text-align:left;background:none;border:2px solid transparent;border-radius:14px;padding:8px 10px;font:inherit;color:var(--ink);cursor:pointer;min-height:48px}
+.fund-list button:hover,.fund-list button[aria-pressed=true]{background:var(--mint);border-color:var(--mint2)}
+.fund-list .fl-n{font-weight:600;font-size:.92rem;line-height:1.3}
+.fund-list .fbar{height:16px;background:var(--paper);border-radius:99px;overflow:hidden}
+.fund-list .fbar i{display:block;height:100%;width:0;border-radius:99px;background:var(--c,var(--green));transition:width 1s var(--ease)}
+.fund.in .fund-list .fbar i{width:var(--w)}
+.fund-list .fl-v{font-variant-numeric:tabular-nums;font-weight:700;text-align:right;font-size:.9rem;white-space:nowrap}
+.fund-detail{margin:var(--s3) 0 0;background:var(--paper);border-radius:14px;padding:var(--s3) var(--s4);min-height:3.2em}
+.fund-total{margin-bottom:var(--s3)}
+.cost{padding:0;overflow:hidden}
+.cost-panel{padding:var(--s5)}
+.cost-panel:focus-visible{outline-offset:-3px}
+.cost-wrap{overflow-x:auto}
+.cost table{width:100%;min-width:0;border-collapse:collapse;font-size:.95rem}.cost thead th{position:static;font:700 .82rem var(--body);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:9px 8px}.cost th[scope=row]{width:auto}
+.cost td,.cost tbody th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cost td.n,.cost th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cost tr.tot td,.cost tr.tot th{font-weight:700;border-top:2px solid var(--deep);color:var(--deep)}
+.cost .sum{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s3);margin-top:var(--s4)}
+.cost .sum div{background:var(--paper);border-radius:14px;padding:var(--s3) var(--s4)}
+.cost .sum b{display:block;font:700 1.25rem var(--display);color:var(--green);font-variant-numeric:tabular-nums}
+.cost .sum span{font-size:.82rem;color:var(--muted)}
+.cost .sum .wide{grid-column:1/-1}
+.cost .formula{font-size:.85rem;color:var(--muted);margin:var(--s2) 0 0;font-variant-numeric:tabular-nums}
+.cost-sel{display:flex;gap:var(--s2);flex-wrap:wrap;align-items:center;margin-bottom:var(--s3)}
+.cost-sel .chips{margin:0}
+.cost-line{margin:var(--s4) 0;font-weight:600;font-variant-numeric:tabular-nums}
+.takeaway{border-left:6px solid var(--amber)}
+.mile{list-style:none;padding:0;margin:var(--s4) 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);counter-reset:m}
+.mile li{background:#fff;border:1px solid var(--line);border-top:6px solid var(--green);border-radius:var(--r2);padding:var(--s4);display:grid;gap:4px;align-content:start}
+.mile li:nth-child(2){border-top-color:#3c9a73}.mile li:nth-child(3){border-top-color:var(--amber)}.mile li:nth-child(4){border-top-color:var(--terra)}
+.mile .mm{font:700 .8rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--terra-text)}
+.mile b{font:600 1.15rem/1.25 var(--display);color:var(--deep)}
+.seed-ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s2) var(--s4)}
+.seed-ul li{display:flex;gap:var(--s2);align-items:flex-start}.seed-ul .ic{color:var(--green);margin-top:.25em}
+@media(max-width:900px){.mile{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){
+ .seed-top{grid-template-columns:1fr}
+ .fund-list button{grid-template-columns:1fr auto;grid-template-areas:"n v" "b b";row-gap:6px}
+ .fund-list .fl-n{grid-area:n}.fund-list .fl-v{grid-area:v}.fund-list .fbar{grid-area:b}
+ .mile,.seed-ul{grid-template-columns:1fr}
+ .cost-panel{padding:var(--s4)}.cost table{font-size:.88rem}.cost .sum{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -526,6 +573,7 @@ footer li{margin-bottom:6px}
     <li><a href="#why">Compare</a></li>
     <li><a href="#market">Market</a></li>
     <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#seed">Seed ask</a></li>
     <li><a href="#faq">FAQ</a></li>
    </ul>
   </nav>
@@ -1009,6 +1057,52 @@ footer li{margin-bottom:6px}
  </div>
 </section>
 
+<!-- SEED ASK -->
+<section id="seed" style="background:linear-gradient(180deg,var(--mint),var(--cream))">
+ <div class="wrap">
+  <div class="head rv"><span class="eyebrow">Seed ask</span><h2>Seed ask: Rs 50 lakh <em class="h">(Rs 0.5 crore)</em> to take PawPulse from concept to a pilot.</h2><p class="lead">12 months, to build three BioBand models, the app, certification, and a pilot with pet parents in Ahmedabad.</p></div>
+  <div class="seed-top rv">
+   <div class="seed-big"><span class="small">The ask</span><b>Rs 50 lakh</b><span class="small">Rs 0.5 crore, over 12 months</span></div>
+   <div><p style="margin:0 0 var(--s2)"><b>Equity and terms: to be decided with mentors.</b></p><p class="small" style="margin:0">No valuation or share percentage has been set. <span class="badge">Planning estimates</span> All figures below are the founder's planning estimates, to be replaced with supplier quotes (quote requests are going out). Nothing here is a commitment or an offer of shares.</p></div>
+  </div>
+
+  <h3 style="margin-top:var(--s7)">Where the Rs 50 lakh would go</h3>
+  <div class="card fund rv" id="fund">
+   <div class="fund-total small" id="fund-total"></div>
+   <ul class="fund-list" id="fund-list"></ul>
+   <p class="fund-detail" id="fund-detail" aria-live="polite"></p>
+   <p class="small" style="margin:var(--s4) 0 0"><b>India context:</b> BIS registration is needed for notified electronics, and telecom-connected devices may need MTCTE approval; BIS processing costs Rs 25,000 a year before an 80% reduction for micro units and startups (EchAI Ventures guide).</p>
+  </div>
+
+  <h3 style="margin-top:var(--s7)">What is inside a band, and what it costs</h3>
+  <p class="muted" style="max-width:70ch">A basic breakdown of each BioBand, per unit, at pilot volume. <span class="badge">Planning estimates</span> Not supplier quotes; they will change once quotes arrive.</p>
+  <div class="card cost rv" id="cost">
+   <div class="tk-tabs" role="tablist" aria-label="BioBand model cost breakdown" id="cost-tabs">
+    <button role="tab" id="ct-lite" aria-controls="cp-lite" aria-selected="true" type="button">Lite</button>
+    <button role="tab" id="ct-gps" aria-controls="cp-gps" aria-selected="false" tabindex="-1" type="button">GPS</button>
+    <button role="tab" id="ct-cam" aria-controls="cp-cam" aria-selected="false" tabindex="-1" type="button">Cam</button>
+   </div>
+   <div class="cost-panel" role="tabpanel" id="cp-lite" aria-labelledby="ct-lite" tabindex="0"></div>
+   <div class="cost-panel" role="tabpanel" id="cp-gps" aria-labelledby="ct-gps" tabindex="0" hidden></div>
+   <div class="cost-panel" role="tabpanel" id="cp-cam" aria-labelledby="ct-cam" tabindex="0" hidden></div>
+  </div>
+  <p class="cost-line" id="cost-pilot"></p>
+  <div class="card takeaway rv"><h4 style="font-family:var(--body);font-size:1rem;margin-bottom:var(--s2)">What this means</h4><p style="margin:0" id="cost-take">Lite carries healthy margin. GPS margin is thin before data costs, so the subscription is what makes it work. Cam needs validation before we rely on it.</p></div>
+  <p class="small" style="margin-top:var(--s4)"><b>Price anchors.</b> A SIMCom A7670C Cat-1 4G module is listed around Rs 900 on <a href="https://m.indiamart.com/proddetail/simcom-module-a7670c-24334852230.html" target="_blank" rel="noopener">IndiaMART</a>; other module costs are my own estimates. Bulk quotes will differ and these are not supplier quotes.</p>
+
+  <h3 style="margin-top:var(--s7)">What the seed unlocks in 12 months <span class="badge">Targets</span></h3>
+  <ol class="mile rv" id="mile">
+   <li><span class="mm">Month 3</span><b>Working Lite prototype</b><span class="small">and a supplier shortlist</span></li>
+   <li><span class="mm">Month 6</span><b>GPS prototype</b><span class="small">and app beta</span></li>
+   <li><span class="mm">Month 9</span><b>Certification started</b><span class="small">and pilot batch built</span></li>
+   <li><span class="mm">Month 12</span><b>Pilot with 50 to 100 pet parents</b><span class="small">and a validation report on activity, location and (if feasible) heart rate</span></li>
+  </ol>
+  <div class="card rv" style="margin-top:var(--s5)"><h4 style="font-family:var(--body);font-size:1rem;margin-bottom:var(--s2)">Pilot success measures <span class="badge">Targets</span></h4>
+   <ul class="seed-ul"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Attach rate of the band to app users</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Monthly retention</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Alert usefulness feedback from vets</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Band battery and sync reliability</li></ul>
+   <p class="small" style="margin:var(--s3) 0 0">No pilot results exist yet. These are what we would measure, not what we have achieved.</p></div>
+ </div>
+</section>
+
 <!-- ROADMAP -->
 <section id="roadmap">
  <div class="wrap">
@@ -1029,7 +1123,7 @@ footer li{margin-bottom:6px}
    <ul><li><svg class="ic" aria-hidden="true"><use href="#i-paw"/></svg> Local pet-parent meetups and walks</li><li><svg class="ic" aria-hidden="true"><use href="#i-steth"/></svg> Vet Q&amp;A sessions and awareness events</li><li><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg> Early access news</li><li><svg class="ic" aria-hidden="true"><use href="#i-cam"/></svg> Share your pet's photos and milestones</li></ul>
   </div>
   <div class="wait rv" id="waitlist">
-   <div style="position:relative;z-index:1"><span class="eyebrow" style="background:rgba(255,255,255,.12);color:#cfeedd">Waitlist</span><h2>Be among the first.</h2><p style="font-size:1.1rem">Tell us a little about your pet and we would use it to shape what we build first.</p><p class="small" style="color:#b9d4c6"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg> This is a demo form. Nothing you type is stored or sent anywhere.</p></div>
+   <div style="position:relative;z-index:1"><span class="eyebrow" style="background:rgba(255,255,255,.12);color:#cfeedd">Waitlist</span><h2>Be among the first.</h2><p style="font-size:1.1rem">Tell us a little about your pet and we would use it to shape what we build first.</p><p style="margin-bottom:var(--s3)"><a class="btn sm ghost" style="color:#fff;border-color:rgba(255,255,255,.55)" href="#seed">See the ask</a></p><p class="small" style="color:#b9d4c6"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg> This is a demo form. Nothing you type is stored or sent anywhere.</p></div>
    <form id="wl" novalidate>
     <div><label for="w-name">Your name</label><input id="w-name" autocomplete="name"><div class="err" id="e-name"></div></div>
     <div><label for="w-email">Email</label><input id="w-email" type="email" autocomplete="email"><div class="err" id="e-email"></div></div>
@@ -1057,6 +1151,7 @@ footer li{margin-bottom:6px}
    <div>
     <h3 style="display:flex;align-items:center;gap:10px"><svg viewBox="10 6 80 88" width="30" height="33" aria-hidden="true"><use href="#logo-mark"/></svg>PawPulse</h3>
     <p><b>Concept prototype.</b> Not a live veterinary service. No real bookings, payments or data storage. PawPulse provides wellness trends, not medical diagnosis; for symptoms or emergencies, contact a qualified vet. Heart-rate and temperature sensing are proposed, subject to hardware validation. Band specs are targets and prices are proposed, pre-launch.</p>
+    <p class="small" style="color:#a9c9b8;margin-top:var(--s3)">Jump to: <a href="#pricing" style="color:#cfeedd">Pricing</a> &middot; <a href="#seed" style="color:#cfeedd">Seed ask</a> &middot; <a href="#roadmap" style="color:#cfeedd">Roadmap</a> &middot; <a href="#faq" style="color:#cfeedd">FAQ</a></p>
    </div>
    <div>
     <h3>Sources</h3>
@@ -1068,6 +1163,8 @@ footer li{margin-bottom:6px}
      <li>Pet owner spend (Redseer), via Upstox</li>
      <li>Global pet wearables: <a href="https://www.mordorintelligence.com/industry-reports/pet-wearable-market" target="_blank" rel="noopener">Mordor Intelligence</a>, pet wearable market report</li>
      <li>43.9 million pet dogs by 2026: industry estimate</li>
+     <li>India hardware certification context (BIS, MTCTE, fees): <a href="https://echai.ventures/startingup/sector-making/how-do-i-build-a-hardware-product-from-scratch" target="_blank" rel="noopener">EchAI Ventures guide</a></li>
+     <li>Seed ask figures and band costs: founder planning estimates, not supplier quotes; price anchors from <a href="https://m.indiamart.com/proddetail/simcom-module-a7670c-24334852230.html" target="_blank" rel="noopener">IndiaMART</a></li>
      <li>Competitor facts: public company and press information (Tractive, Fi, PetPace, Supertails, Vetic, DrPetsApp, Whistle)</li>
     </ul>
     <p class="small" style="color:#a9c9b8;margin-top:var(--s3)">Market figures are estimates and projections from third parties, not verified by PawPulse.</p>
@@ -1259,8 +1356,55 @@ wl.addEventListener('submit',function(e){e.preventDefault();var n=$('#w-name').v
  if(!ok){first.focus();return}
  wl.hidden=true;var o=$('#wl-ok');o.hidden=false;$('#ok-t').textContent='Thank you, '+n.split(' ')[0]+'!';$('#ok-s').textContent='If this were live, you would be on the list for '+c+', with a '+p.toLowerCase()+' to look after. This is a demo: nothing was stored or sent.';o.focus()});
 
+/* SEED ASK */
+(function(){
+var FUND=[['Product design and prototypes (3 models)',8,'Industrial design, electronics and first prototypes for Lite, GPS and Cam.'],['Pilot batch of about 350 bands (150 Lite, 150 GPS, 50 Cam)',7,'Parts and assembly for the pilot units, about Rs 6.8 lakh from the cost breakdown below, rounded up.'],['Certification and compliance (BIS, wireless and telecom approvals, testing)',5,'BIS, wireless and telecom approvals and lab testing before pilot units reach pet parents.'],['App and cloud development, first 12 months',10,'Building and running the app, alerts and cloud for the first year.'],['Vet pilot and sensor validation (Ahmedabad, 50 to 100 pets)',4,'Checking activity, location and (if feasible) heart-rate readings against vet observation.'],['Team, legal and operations',8,'Core team, company and legal set-up, and day-to-day running costs.'],['Marketing and community',4,'Pet Parents Club, local events and early-user outreach in Ahmedabad.'],['Contingency',4,'A buffer for quote changes, re-testing and delays.']];
+var COL=['#1d6b50','#d9733a','#3c9a73','#f2a65a','#123f31','#8a6bb1','#4f86a8','#9aa79f'];
+var tot=FUND.reduce(function(s,f){return s+f[1]},0);
+$('#fund-total').textContent='Total: Rs '+tot+' lakh (Rs '+(tot/100)+' crore). Planning estimates, to be replaced with supplier quotes (quote requests are going out).';
+var fl=$('#fund-list'),fd=$('#fund-detail');
+function pct(v){return Math.round(v/tot*100)}
+fl.innerHTML=FUND.map(function(f,i){return '<li><button type="button" aria-pressed="false" data-i="'+i+'"><span class="fl-n">'+esc(f[0])+'</span><span class="fbar" aria-hidden="true"><i style="--w:'+(f[1]/tot*100)+'%;--c:'+COL[i]+'"></i></span><span class="fl-v">Rs '+f[1]+' lakh, '+pct(f[1])+'%</span></button></li>'}).join('');
+function showF(i){var f=FUND[i];fd.innerHTML='<b>'+esc(f[0])+':</b> Rs '+f[1]+' lakh ('+pct(f[1])+'% of the ask). '+esc(f[2])}
+function setDefault(){$$('button',fl).forEach(function(b){b.setAttribute('aria-pressed','false')});fd.textContent='Hover, focus or tap a line for what it covers.'}
+setDefault();
+$$('button',fl).forEach(function(b){var i=+b.dataset.i;
+ function on(){showF(i)}
+ b.addEventListener('mouseenter',on);b.addEventListener('focus',on);
+ b.addEventListener('click',function(){$$('button',fl).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});on()});
+ b.addEventListener('mouseleave',function(){var p=$('button[aria-pressed=true]',fl);if(p)showF(+p.dataset.i);else if(document.activeElement.parentNode.parentNode!==fl)setDefault()});
+ b.addEventListener('blur',function(){var p=$('button[aria-pressed=true]',fl);if(p)showF(+p.dataset.i);else setDefault()})});
+
+/* band cost */
+var GST=1.18;
+var LITE=[['Bluetooth LE controller module',250],['Motion sensor',60],['Small battery (about 150 mAh)',80],['Circuit board and assembly',180],['Enclosure and clip (pilot moulds)',150],['Charging port and LED',50],['Strap hardware, packaging and quality check',140]];
+var liteT=sum(LITE);
+var GPSX=[['4G LTE Cat-1 module',900],['GNSS (GPS) module',350],['Larger battery (extra)',70],['Antennas',80],['SIM or eSIM setup',60],['Larger enclosure (extra)',100]];
+var gpsT=liteT+sum(GPSX);
+var CAMX=[['Camera module',450],['Wi-Fi and processing upgrade',300],['Larger battery (extra)',120],['Lens window and enclosure (extra)',130]];
+var camT=gpsT+sum(CAMX);
+function sum(a){return a.reduce(function(s,r){return s+r[1]},0)}
+var rs=function(n){return 'Rs '+Math.round(n).toLocaleString('en-IN')};
+function rows(a){return a.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td class="n">'+rs(r[1])+'</td></tr>'}).join('')}
+function table(base,baseLabel,extra,total){return '<div class="cost-wrap"><table><thead><tr><th scope="col">Component</th><th scope="col" class="n">Est. cost per unit</th></tr></thead><tbody>'+(base?'<tr><td>'+esc(baseLabel)+'</td><td class="n">'+rs(base)+'</td></tr>':'')+rows(extra)+'<tr class="tot"><th scope="row">Total per unit</th><td class="n">'+rs(total)+'</td></tr></tbody></table></div>'}
+function summary(retail,total,retailLabel){var ex=retail/GST,m=ex-total,p=m/ex*100;
+ return '<div class="sum"><div><b>'+rs(retail)+'</b><span>'+retailLabel+'</span></div><div><b data-k="ex">'+rs(ex)+'</b><span>Retail price ex-GST</span></div><div class="wide"><b data-k="gm">'+rs(m)+' ('+Math.round(p)+'%)</b><span>Gross margin per band (ex-GST price minus unit cost)</span></div></div><p class="formula">Formula: '+rs(retail)+' / 1.18 = '+rs(ex)+'; '+rs(ex)+' minus '+rs(total)+' = '+rs(m)+', which is '+Math.round(p)+'% of the ex-GST price.</p>'}
+var note='<p class="small" style="margin:var(--s3) 0 0">Planning estimates, to be replaced with supplier quotes (quote requests are going out). Target retail price, proposed and pre-launch.</p>';
+$('#cp-lite').innerHTML=table(0,'',LITE,liteT)+summary(2499,liteT,'Target retail price')+note;
+$('#cp-gps').innerHTML=table(liteT,'Everything in Lite (see the Lite tab)',GPSX,gpsT)+summary(3999,gpsT,'Target retail price')+'<p class="small" style="margin:var(--s3) 0 0"><b>Not included:</b> monthly mobile data cost per band. It must be covered by the subscription.</p>'+note;
+var camPrice=6500;
+function camRender(){var h='<div class="cost-sel"><span class="small" id="cam-sel-l">Retail price within the target range:</span><div class="chips" role="radiogroup" aria-labelledby="cam-sel-l">'+[6000,6500,7000].map(function(p){return '<button type="button" class="chip" role="radio" aria-checked="'+(p===camPrice)+'" aria-pressed="'+(p===camPrice)+'" data-p="'+p+'">'+rs(p)+(p===6500?' (midpoint)':'')+'</button>'}).join('')+'</div></div>';
+ $('#cp-cam').innerHTML=h+table(gpsT,'Everything in GPS (includes GPS; see the GPS tab)',CAMX,camT)+summary(camPrice,camT,'Target retail price (target range Rs 6,000 to 7,000)')+'<p class="small" style="margin:var(--s3) 0 0"><b>Not included:</b> monthly mobile data cost per band, as for GPS.</p>'+note}
+camRender();
+$('#cp-cam').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;camPrice=+b.dataset.p;camRender();var n=$('.chip[data-p="'+camPrice+'"]',$('#cp-cam'));if(n)n.focus()});
+$('#cp-cam').addEventListener('keydown',function(e){var b=e.target.closest&&e.target.closest('.chip');if(!b)return;var cs=$$('.chip',$('#cp-cam')),i=cs.indexOf(b),d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;if(!d)return;e.preventDefault();cs[(i+d+cs.length)%cs.length].click()});
+tabs($('#cost-tabs'));
+var pb=150*liteT+150*gpsT+50*camT;
+$('#cost-pilot').innerHTML='Pilot batch cost: 150 x '+rs(liteT)+' + 150 x '+rs(gpsT)+' + 50 x '+rs(camT)+' = '+rs(pb)+' (Rs '+(pb/100000).toFixed(1)+' lakh, rounded to Rs 7 lakh in the use of funds).';
+})();
+
 /* FAQ */
-var FQ=[['What is the BioBand?','A small clip-on band, concept stage, that attaches to a collar and sends location and activity to the PawPulse app. Heart rate and temperature are proposed for later, subject to hardware validation. It is the star of PawPulse, and the app is the service that makes it useful.'],['What is the band family?','BioBand Collar is the default and clips onto a collar. The Harness mount (for strong pullers and reactive dogs, no neck pressure) and Nudge mode (gentle activity nudges and a daily movement goal for low-activity dogs) are concept prototypes we want to test. The band tracks your pet; it does not treat aggression or any medical condition.'],['Is PawPulse a medical device?','No. PawPulse gives wellness trends and organises care. It does not diagnose or treat. If your pet seems unwell, call a vet.'],['Does it work without the band?','Yes. Your records live in the app, and the app works without a band: profile, medicines, routines, records and vet access. The band is what adds live data.'],['What happens if the band stops working?','Your pet\'s history stays in the app and stays exportable. A broken or discontinued band should never take your records with it.'],['Which cities?','We are starting with Ahmedabad. Other cities would follow only after we learn from pet parents and vets there.'],['What data do you collect?','In this prototype, none: the forms store and send nothing. A real product would collect only what care needs (pet profile, medicines, and location if you add a GPS band), let you export it, and be reviewed against India\'s data-protection law before launch.'],['How accurate is health tracking?','Activity and location come from standard sensors. Heart rate and temperature are proposed and subject to hardware validation, so we make no accuracy claims yet. Trends are for conversation with your vet, not diagnosis.'],['What will it cost?','Proposed and pre-launch. Bands (target): Lite Rs 2,499, GPS Rs 3,999, Cam Rs 6,000 to 7,000. Plans: Starter is free, Care is Rs 199 a month, Care + Band is Rs 499 a month, with the band bought separately, with add-ons from Rs 299. These may change after we talk to pet parents.'],['Can I really try it today?','You can try the demo on this page. There is no live app or band yet, and the waitlist stores nothing.']];
+var FQ=[['What is the BioBand?','A small clip-on band, concept stage, that attaches to a collar and sends location and activity to the PawPulse app. Heart rate and temperature are proposed for later, subject to hardware validation. It is the star of PawPulse, and the app is the service that makes it useful.'],['What is the band family?','BioBand Collar is the default and clips onto a collar. The Harness mount (for strong pullers and reactive dogs, no neck pressure) and Nudge mode (gentle activity nudges and a daily movement goal for low-activity dogs) are concept prototypes we want to test. The band tracks your pet; it does not treat aggression or any medical condition.'],['Is PawPulse a medical device?','No. PawPulse gives wellness trends and organises care. It does not diagnose or treat. If your pet seems unwell, call a vet.'],['Does it work without the band?','Yes. Your records live in the app, and the app works without a band: profile, medicines, routines, records and vet access. The band is what adds live data.'],['What happens if the band stops working?','Your pet\'s history stays in the app and stays exportable. A broken or discontinued band should never take your records with it.'],['Which cities?','We are starting with Ahmedabad. Other cities would follow only after we learn from pet parents and vets there.'],['What data do you collect?','In this prototype, none: the forms store and send nothing. A real product would collect only what care needs (pet profile, medicines, and location if you add a GPS band), let you export it, and be reviewed against India\'s data-protection law before launch.'],['How accurate is health tracking?','Activity and location come from standard sensors. Heart rate and temperature are proposed and subject to hardware validation, so we make no accuracy claims yet. Trends are for conversation with your vet, not diagnosis.'],['What will it cost?','Proposed and pre-launch. Bands (target): Lite Rs 2,499, GPS Rs 3,999, Cam Rs 6,000 to 7,000. Plans: Starter is free, Care is Rs 199 a month, Care + Band is Rs 499 a month, with the band bought separately, with add-ons from Rs 299. These may change after we talk to pet parents.'],['How much are you raising and why?','A planning estimate of Rs 50 lakh (Rs 0.5 crore) over 12 months to build three BioBand models, the app, certification and a pilot in Ahmedabad. Equity and terms are to be decided with mentors. See the <a href="#seed">Seed ask</a> for the breakdown.'],['Can I really try it today?','You can try the demo on this page. There is no live app or band yet, and the waitlist stores nothing.']];
 $('#faq-list').innerHTML=FQ.map(function(q,i){return '<div class="q"><h3><button type="button" aria-expanded="false" aria-controls="fa'+i+'" id="fq'+i+'"><span>'+q[0]+'</span>'+ic('plus')+'</button></h3><div class="a" id="fa'+i+'" role="region" aria-labelledby="fq'+i+'"><div><p>'+q[1]+'</p></div></div></div>'}).join('');
 $('#faq-list').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);document.getElementById(b.getAttribute('aria-controls')).classList.toggle('open',!o)});
 })();
