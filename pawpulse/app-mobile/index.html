@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2F6BFF">
 <title>PawPulse BioBand — concept demo app</title>
+<meta name="claude:search" content="A mobile and web demo app for a pet wellness band called PawPulse BioBand. Tabs for a live heart-rate and activity stream, a GPS map with a safe-zone alert, diet and medicine checklists, Ahmedabad vets and pet stores, multiple pet profiles and daily feedback. White and blue design with illustrated pets. Concept demo with simulated data.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
@@ -158,6 +159,42 @@ input:focus,select:focus,textarea:focus{border-color:var(--p);outline:0;box-shad
 .del svg{width:20px;height:20px}
 .foot{font-size:12px;color:var(--t2);text-align:center;padding:6px 8px 0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ===== WEB LAYOUT (desktop browsers): sidebar + wide content ===== */
+.webonly{display:none}
+@media(min-width:960px){
+ body{background:var(--w);overflow:hidden}
+ .stage{display:block;padding:0;min-height:100%}
+ .phone{position:fixed;inset:0;width:auto;height:auto;border:0;border-radius:0;box-shadow:none;display:grid;grid-template-columns:250px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"top top" "side main"}
+ header.top{grid-area:top;padding:12px 28px;border-bottom:1px solid var(--sc)}
+ .brand{font-size:24px}
+ nav.tabs{grid-area:side;position:static;flex-direction:column;align-items:stretch;gap:4px;padding:18px 14px;border-top:0;border-right:1px solid var(--sc);box-shadow:none;background:var(--w);backdrop-filter:none;overflow-y:auto}
+ nav.tabs button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;min-height:48px;padding:0 14px;font-size:15px;border-radius:14px}
+ nav.tabs button:hover{background:var(--lb)}
+ nav.tabs button svg{width:22px;height:22px}
+ nav.tabs .webonly{display:flex}
+ nav.tabs .mobonly{display:none}
+ nav.tabs .navsep{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t2);padding:16px 14px 6px}
+ main{grid-area:main}
+ .view{padding:26px 36px 48px;max-width:1240px;margin:0 auto}
+ .view.on{display:block;column-count:2;column-gap:22px}
+ #v-vets.on,#v-stores.on{column-count:2}
+ #v-map.on{column-count:1;max-width:900px}
+ .view>*{break-inside:avoid;-webkit-column-break-inside:avoid;page-break-inside:avoid}
+ .view>.hero,.view>.card.hero,.view>h1,.view>h2,.view>.seg,.view>.foot,.view>.chips,.view>.banner{column-span:all}
+ .card{padding:20px}
+ .foot{margin-top:6px}
+ .scrim{position:fixed}
+ .sheet{position:fixed;left:50%;right:auto;bottom:auto;top:50%;width:520px;max-width:92vw;max-height:86vh;border-radius:26px;padding:18px 24px 26px;transform:translate(-50%,-46%) scale(.97);opacity:0;pointer-events:none;transition:transform .25s,opacity .25s}
+ .sheet.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+ .sheet .grab{display:none}
+ .toast{position:fixed;bottom:28px;max-width:420px}
+}
+@media(min-width:1500px){
+ .view.on{column-count:3}
+ #v-home.on,#v-diet.on,#v-pets.on,#v-feedback.on{column-count:2}
+ .view{max-width:1360px}
+}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -256,7 +293,9 @@ var TABS=[['home','Home','home'],['map','Map','map'],['diet','Diet','diet'],['ve
 function renderTabs(){
  var h='';TABS.forEach(function(t){h+='<button data-tab="'+t[0]+'" class="'+(S.tab===t[0]?'on':'')+'"'+(S.tab===t[0]?' aria-current="page"':'')+'>'+ic(t[2])+'<span>'+t[1]+'</span></button>';});
  var mo=(S.tab==='pets'||S.tab==='feedback');
- h+='<button data-act="more" class="'+(mo?'on':'')+'" aria-haspopup="dialog">'+ic('more')+'<span>More</span></button>';
+ h+='<button data-act="more" class="mobonly'+(mo?' on':'')+'" aria-haspopup="dialog">'+ic('more')+'<span>More</span></button>';
+ h+='<div class="navsep webonly" aria-hidden="true">Account</div>';
+ [['pets','My pets','paw'],['feedback','Daily feedback','note']].forEach(function(t){h+='<button data-tab="'+t[0]+'" class="webonly'+(S.tab===t[0]?' on':'')+'"'+(S.tab===t[0]?' aria-current="page"':'')+'>'+ic(t[2])+'<span>'+t[1]+'</span></button>';});
  $('tabs').innerHTML=h;
 }
 function go(t){
