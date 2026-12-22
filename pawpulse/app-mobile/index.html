@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2F6BFF">
+<title>PawPulse BioBand — concept demo app</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{--w:#fff;--lb:#EAF1FF;--p:#2F6BFF;--d:#0A2FA8;--m:#5B8BFF;--sc:#DBE7FF;--t:#14213D;--t2:#46538A;--al:#E5484D;
+--sh:0 6px 20px rgba(10,47,168,.10);--sh2:0 2px 8px rgba(10,47,168,.08);
+--fh:Fraunces,Georgia,serif;--fb:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:var(--fb);color:var(--t);background:var(--w);font-size:15px;line-height:1.4;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+h1,h2,h3{font-family:var(--fh);color:var(--d);font-weight:700;line-height:1.15}
+:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.stage{min-height:100%;display:block}
+.phone{position:fixed;inset:0;background:var(--w);overflow:hidden;display:flex;flex-direction:column}
+@media(min-width:521px){
+ body{background:radial-gradient(1200px 700px at 20% 10%,#DBE7FF,transparent 60%),#EAF1FF;overflow:auto}
+ .stage{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px}
+ .phone{position:relative;inset:auto;width:390px;height:800px;border-radius:46px;border:10px solid var(--d);box-shadow:0 30px 70px rgba(10,47,168,.28),0 0 0 2px #fff inset}
+}
+header.top{flex:none;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;display:flex;align-items:center;gap:10px;background:var(--w);border-bottom:1px solid var(--sc);z-index:5}
+.brand{display:flex;align-items:center;gap:8px;font:700 21px var(--fh);color:var(--d);flex:1;min-width:0}
+.brand svg{width:26px;height:28px;flex:none}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:4px 10px;font-size:11.5px;font-weight:600;background:var(--lb);color:var(--d);border:1px solid var(--sc);white-space:nowrap}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--p);display:inline-block}
+.planbtn{min-height:44px;min-width:44px;border-radius:14px;padding:0 12px;font-weight:700;font-size:13px;background:var(--lb);color:var(--d)}
+.planbtn.pro{background:var(--p);color:#fff}
+main{flex:1;overflow-y:auto;overflow-x:hidden;position:relative;-webkit-overflow-scrolling:touch;scroll-behavior:smooth;background:linear-gradient(var(--lb),var(--w) 240px)}
+.view{display:none;padding:14px 16px calc(96px + env(safe-area-inset-bottom))}
+.view.on{display:block;animation:in .28s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+nav.tabs{position:absolute;left:0;right:0;bottom:0;z-index:10;display:flex;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--sc);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(10,47,168,.07)}
+nav.tabs button{flex:1;min-height:52px;min-width:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;color:var(--t2);border-radius:14px;transition:color .2s,background .2s}
+nav.tabs button svg{width:22px;height:22px}
+nav.tabs button.on{color:var(--p);background:var(--lb)}
+.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card{background:var(--w);border-radius:20px;padding:16px;box-shadow:var(--sh);border:1px solid var(--sc);margin-bottom:14px;position:relative;overflow:hidden}
+.card.soft{background:var(--sc);border-color:transparent;box-shadow:none}
+.card h3{font-size:18px;margin-bottom:4px}
+.sub{font-size:13px;color:var(--t2)}
+.btn{min-height:44px;padding:0 18px;border-radius:14px;background:var(--p);color:#fff;font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn.sec{background:var(--lb);color:var(--d)}
+.btn.dark{background:var(--d)}
+.btn.wide{width:100%}
+.btn.sm{min-height:44px;font-size:13.5px;padding:0 14px}
+.btn svg{width:18px;height:18px}
+.hero{background:linear-gradient(150deg,var(--d),var(--p));color:#fff;border:0;padding:18px;box-shadow:0 12px 30px rgba(10,47,168,.28)}
+.hero h2{color:#fff;font-size:28px}
+.hero .sub{color:#dbe7ff}
+.hrow{display:flex;gap:14px;align-items:center}
+.av{width:76px;height:76px;border-radius:50%;overflow:hidden;background:var(--sc);flex:none;border:3px solid rgba(255,255,255,.7)}
+.av svg{width:100%;height:100%;display:block}
+.av.s{width:44px;height:44px;border:2px solid transparent}
+.av.m{width:56px;height:56px;border-color:var(--sc)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 11px;border-radius:99px;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.18);color:#fff}
+.chip.l{background:var(--lb);color:var(--d)}
+.switch{display:flex;gap:10px;margin-top:14px;overflow-x:auto;padding-bottom:2px}
+.switch button{flex:none;min-height:48px;display:flex;align-items:center;gap:8px;padding:2px 14px 2px 2px;border-radius:99px;background:rgba(255,255,255,.14);color:#fff;font-weight:600;font-size:14px;border:2px solid transparent}
+.switch button.on{background:#fff;color:var(--d)}
+.switch button .av.s{border-color:transparent}
+.scroll-x{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;margin:0 -16px;padding-left:16px;padding-right:16px}
+.fchip{flex:none;min-height:44px;padding:0 16px;border-radius:99px;background:var(--w);border:1.5px solid var(--sc);color:var(--t2);font-weight:600;font-size:13.5px}
+.fchip.on{background:var(--p);border-color:var(--p);color:#fff}
+.live{display:flex;align-items:baseline;gap:8px}
+.big{font:700 44px/1 var(--fh);color:var(--d)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--p);display:inline-block;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25;transform:scale(1.4)}}
+.chart{width:100%;height:130px;display:block;margin-top:8px}
+.leg{display:flex;gap:14px;font-size:12px;color:var(--t2);margin-top:2px}
+.leg b{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--lb);border-radius:16px;padding:12px;min-height:76px}
+.tile .k{font-size:12px;color:var(--t2);font-weight:600}
+.tile .v{font:700 24px var(--fh);color:var(--d)}
+.tile small{font-size:11.5px;color:var(--t2);display:block}
+.lock{position:absolute;inset:0;background:rgba(255,255,255,.55);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:18px;z-index:3;color:var(--d)}
+.lock svg{width:30px;height:30px}
+.lock p{font-size:13.5px;color:var(--t2);max-width:260px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px;margin-top:10px}
+.cmp div{border-radius:16px;padding:12px}
+.cmp .f{background:var(--lb)}
+.cmp .p{background:var(--d);color:#fff}
+.cmp h4{font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.cmp ul{list-style:none;padding:0}
+.cmp li{padding:3px 0 3px 18px;position:relative}
+.cmp li:before{content:"";position:absolute;left:2px;top:9px;width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.55}
+.note{font-size:12px;color:var(--t2);margin-top:8px}
+.vh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 12px}
+.vh h2{font-size:26px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--lb)}
+.row:last-child{border:0}
+.row .tx{flex:1;min-width:0}
+.row .tx b{display:block;font-size:14.5px}
+.row .tx span{font-size:12.5px;color:var(--t2)}
+.tog{width:44px;height:44px;flex:none;border-radius:14px;border:2px solid var(--m);display:flex;align-items:center;justify-content:center;color:#fff;background:var(--w);transition:background .2s}
+.tog svg{width:22px;height:22px;opacity:0;transition:opacity .2s}
+.tog.on{background:var(--p);border-color:var(--p)}
+.tog.on svg{opacity:1}
+.done .tx b{text-decoration:line-through;opacity:.6}
+.ring{width:110px;height:110px;flex:none}
+.ring circle{fill:none;stroke-width:11}
+.ring .bg{stroke:var(--sc)}
+.ring .fg{stroke:var(--p);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dasharray .5s}
+.ring text{font:700 20px var(--fh);fill:var(--d);text-anchor:middle}
+.ring text.s{font:500 10.5px var(--fb);fill:var(--t2)}
+form .f{display:block;margin-bottom:10px}
+label{font-size:12.5px;font-weight:600;color:var(--t2);display:block;margin-bottom:4px}
+input,select,textarea{width:100%;min-height:46px;border-radius:14px;border:1.5px solid var(--sc);background:var(--w);padding:10px 12px;font-size:16px}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--p);outline:0;box-shadow:0 0 0 3px rgba(47,107,255,.2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vet h3{font-size:17px}
+.vet .tag{display:inline-block;font-size:11.5px;font-weight:700;background:var(--lb);color:var(--d);border-radius:99px;padding:3px 10px;margin-bottom:8px}
+.vet .meta{font-size:13px;color:var(--t2);margin:3px 0}
+.rate{font-weight:700;color:var(--d)}
+.act{display:flex;gap:8px;margin-top:12px}
+.act .btn{flex:1}
+.map{width:100%;display:block;border-radius:18px;background:var(--lb);touch-action:none}
+.alert{background:#FDECEC;color:#8a1c20;border:1.5px solid var(--al);border-radius:16px;padding:12px 14px;font-weight:600;font-size:14px;margin-bottom:12px;display:none}
+.alert.on{display:block;animation:in .25s both}
+.ok{background:var(--lb);color:var(--d);border-radius:14px;padding:9px 12px;font-weight:600;font-size:13.5px;margin-bottom:12px}
+.mood{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.mood button,.app5 button{min-height:48px;border-radius:14px;border:1.5px solid var(--sc);background:var(--w);font-weight:600;font-size:13.5px;color:var(--t2)}
+.mood button.on,.app5 button.on{background:var(--p);border-color:var(--p);color:#fff}
+.app5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
+.hist{padding:12px 0;border-bottom:1px solid var(--lb)}
+.hist:last-child{border:0}
+.hist b{color:var(--d)}
+.scrim{position:absolute;inset:0;background:rgba(10,47,168,.35);z-index:20;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:21;background:var(--w);border-radius:26px 26px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));max-height:88%;overflow-y:auto;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 40px rgba(10,47,168,.25)}
+.sheet.on{transform:none}
+.sheet .grab{width:44px;height:5px;border-radius:3px;background:var(--sc);margin:0 auto 12px}
+.sheet h2{font-size:24px;margin-bottom:10px}
+.mlist button{width:100%;min-height:56px;display:flex;align-items:center;gap:14px;padding:0 10px;border-radius:16px;font-weight:600;font-size:16px;text-align:left}
+.mlist button:active{background:var(--lb)}
+.mlist svg{width:24px;height:24px;color:var(--p)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--lb);border-radius:16px;padding:4px;margin:8px 0 12px}
+.seg button{min-height:46px;border-radius:12px;font-weight:700;color:var(--t2)}
+.seg button.on{background:var(--p);color:#fff}
+.toast{position:absolute;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--d);color:#fff;padding:11px 18px;border-radius:14px;font-size:13.5px;font-weight:600;z-index:40;opacity:0;pointer-events:none;transition:all .25s;max-width:88%;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.pc{display:flex;gap:12px;align-items:center}
+.pc .tx{flex:1;min-width:0}
+.pc b{font:700 18px var(--fh);color:var(--d);display:block}
+.del{width:44px;height:44px;border-radius:14px;background:var(--lb);color:var(--d);display:flex;align-items:center;justify-content:center}
+.del svg{width:20px;height:20px}
+.foot{font-size:12px;color:var(--t2);text-align:center;padding:6px 8px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="stage">
+<div class="phone" id="phone">
+ <header class="top">
+  <div class="brand"><svg aria-hidden="true" viewBox="10 6 80 88"><ellipse cx="22" cy="40" rx="7" ry="9.5" transform="rotate(-22 22 40)" fill="#2f6bff"/><ellipse cx="38" cy="23" rx="8" ry="10.5" transform="rotate(-8 38 23)" fill="#2f6bff"/><ellipse cx="62" cy="23" rx="8" ry="10.5" transform="rotate(8 62 23)" fill="#2f6bff"/><ellipse cx="78" cy="40" rx="7" ry="9.5" transform="rotate(22 78 40)" fill="#2f6bff"/><path d="M50 46C63 46 77 58 79 71C81 83 70 89 60 87C55 86 53 85 50 85C47 85 45 86 40 87C30 89 19 83 21 71C23 58 37 46 50 46Z" fill="#2f6bff"/><path d="M30 70H41L46 60L54 80L59 70H70" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>PawPulse</span></div>
+    <button class="planbtn" id="planBtn" aria-label="Plan and settings">Free</button>
+ </header>
+ <main id="main">
+  <section class="view" id="v-home"></section>
+  <section class="view" id="v-map"></section>
+  <section class="view" id="v-diet"></section>
+  <section class="view" id="v-vets"></section>
+  <section class="view" id="v-stores"></section>
+  <section class="view" id="v-pets"></section>
+  <section class="view" id="v-feedback"></section>
+ </main>
+ <nav class="tabs" id="tabs" aria-label="Main"></nav>
+ <div class="scrim" id="scrim"></div>
+ <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Sheet"></div>
+ <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+</div>
+<script>
+"use strict";
+var AV={"dog": "<svg viewBox=\"0 0 300 300\"><ellipse cx=\"150\" cy=\"275\" rx=\"115\" ry=\"75\" fill=\"#d9a066\"/><ellipse cx=\"68\" cy=\"125\" rx=\"30\" ry=\"58\" transform=\"rotate(14 68 125)\" fill=\"#8f5a2c\"/><ellipse cx=\"232\" cy=\"125\" rx=\"30\" ry=\"58\" transform=\"rotate(-14 232 125)\" fill=\"#8f5a2c\"/><ellipse cx=\"150\" cy=\"135\" rx=\"82\" ry=\"76\" fill=\"#e8b27a\"/><ellipse cx=\"150\" cy=\"105\" rx=\"30\" ry=\"18\" fill=\"#f3cf9f\" opacity=\".7\"/><ellipse cx=\"150\" cy=\"170\" rx=\"44\" ry=\"33\" fill=\"#f8e3c4\"/><circle cx=\"120\" cy=\"118\" r=\"10\" fill=\"#2b211c\"/><circle cx=\"123\" cy=\"115\" r=\"3.5\" fill=\"#fff\"/><circle cx=\"180\" cy=\"118\" r=\"10\" fill=\"#2b211c\"/><circle cx=\"183\" cy=\"115\" r=\"3.5\" fill=\"#fff\"/><ellipse cx=\"150\" cy=\"152\" rx=\"15\" ry=\"10\" fill=\"#2b211c\"/><path d=\"M150 162 V174 M150 174 Q136 188 122 176 M150 174 Q164 188 178 176\" stroke=\"#2b211c\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M140 182 Q150 202 160 182Z\" fill=\"#e9707a\"/><g transform=\"translate(150,222) scale(1.0)\"><path d=\"M-72 -22 Q0 18 72 -22 L74 0 Q0 40 -74 0Z\" fill=\"#2f6bff\"/><rect x=\"-34\" y=\"2\" width=\"68\" height=\"40\" rx=\"20\" fill=\"#eaf1ff\" stroke=\"#0a2fa8\" stroke-width=\"4\"/><rect x=\"-26\" y=\"9\" width=\"52\" height=\"26\" rx=\"13\" fill=\"#2f6bff\"/><path d=\"M-18 22 H-8 L-3 14 L4 30 L9 22 H18\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"22\" cy=\"14\" r=\"3\" fill=\"#ffffff\"/></g></svg>", "cat": "<svg viewBox=\"0 0 300 300\"><ellipse cx=\"150\" cy=\"278\" rx=\"112\" ry=\"72\" fill=\"#e9923f\"/><path d=\"M62 120 L58 40 L120 78Z\" fill=\"#e9923f\"/><path d=\"M238 120 L242 40 L180 78Z\" fill=\"#e9923f\"/><path d=\"M72 108 L70 58 L108 82Z\" fill=\"#f5b7b0\"/><path d=\"M228 108 L230 58 L192 82Z\" fill=\"#f5b7b0\"/><ellipse cx=\"150\" cy=\"135\" rx=\"86\" ry=\"72\" fill=\"#f0a35e\"/><path d=\"M150 66 V92 M126 72 L132 94 M174 72 L168 94\" stroke=\"#c77626\" stroke-width=\"7\" stroke-linecap=\"round\"/><ellipse cx=\"150\" cy=\"170\" rx=\"36\" ry=\"26\" fill=\"#e0ebff\"/><ellipse cx=\"112\" cy=\"122\" rx=\"14\" ry=\"16\" fill=\"#fff\"/><ellipse cx=\"188\" cy=\"122\" rx=\"14\" ry=\"16\" fill=\"#fff\"/><ellipse cx=\"112\" cy=\"124\" rx=\"7\" ry=\"13\" fill=\"#2b211c\"/><ellipse cx=\"188\" cy=\"124\" rx=\"7\" ry=\"13\" fill=\"#2b211c\"/><circle cx=\"115\" cy=\"118\" r=\"3\" fill=\"#fff\"/><circle cx=\"191\" cy=\"118\" r=\"3\" fill=\"#fff\"/><path d=\"M142 152 H158 L150 162Z\" fill=\"#e9707a\"/><path d=\"M150 162 V170 M150 170 Q140 180 130 172 M150 170 Q160 180 170 172\" stroke=\"#2b211c\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M118 166 L62 156 M118 174 L62 178 M182 166 L238 156 M182 174 L238 178\" stroke=\"#7a5230\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><g transform=\"translate(150,222) scale(1.0)\"><path d=\"M-72 -22 Q0 18 72 -22 L74 0 Q0 40 -74 0Z\" fill=\"#2f6bff\"/><rect x=\"-34\" y=\"2\" width=\"68\" height=\"40\" rx=\"20\" fill=\"#eaf1ff\" stroke=\"#0a2fa8\" stroke-width=\"4\"/><rect x=\"-26\" y=\"9\" width=\"52\" height=\"26\" rx=\"13\" fill=\"#2f6bff\"/><path d=\"M-18 22 H-8 L-3 14 L4 30 L9 22 H18\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"22\" cy=\"14\" r=\"3\" fill=\"#ffffff\"/></g></svg>", "bunny": "<svg viewBox=\"0 0 300 300\"><ellipse cx=\"150\" cy=\"280\" rx=\"108\" ry=\"70\" fill=\"#e6e0d8\"/><ellipse cx=\"108\" cy=\"62\" rx=\"24\" ry=\"62\" transform=\"rotate(-8 108 62)\" fill=\"#f1ece5\"/><ellipse cx=\"192\" cy=\"62\" rx=\"24\" ry=\"62\" transform=\"rotate(8 192 62)\" fill=\"#f1ece5\"/><ellipse cx=\"108\" cy=\"66\" rx=\"11\" ry=\"44\" transform=\"rotate(-8 108 66)\" fill=\"#f5b7c4\"/><ellipse cx=\"192\" cy=\"66\" rx=\"11\" ry=\"44\" transform=\"rotate(8 192 66)\" fill=\"#f5b7c4\"/><ellipse cx=\"150\" cy=\"150\" rx=\"80\" ry=\"72\" fill=\"#f6f1ea\"/><circle cx=\"118\" cy=\"138\" r=\"10\" fill=\"#2b211c\"/><circle cx=\"121\" cy=\"135\" r=\"3.5\" fill=\"#fff\"/><circle cx=\"182\" cy=\"138\" r=\"10\" fill=\"#2b211c\"/><circle cx=\"185\" cy=\"135\" r=\"3.5\" fill=\"#fff\"/><ellipse cx=\"150\" cy=\"166\" rx=\"9\" ry=\"7\" fill=\"#e9707a\"/><path d=\"M150 173 V182 M150 182 Q140 192 130 184 M150 182 Q160 192 170 184\" stroke=\"#2b211c\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"102\" cy=\"170\" r=\"12\" fill=\"#dbe7ff\" opacity=\".7\"/><circle cx=\"198\" cy=\"170\" r=\"12\" fill=\"#dbe7ff\" opacity=\".7\"/><g transform=\"translate(150,230) scale(0.95)\"><path d=\"M-72 -22 Q0 18 72 -22 L74 0 Q0 40 -74 0Z\" fill=\"#2f6bff\"/><rect x=\"-34\" y=\"2\" width=\"68\" height=\"40\" rx=\"20\" fill=\"#eaf1ff\" stroke=\"#0a2fa8\" stroke-width=\"4\"/><rect x=\"-26\" y=\"9\" width=\"52\" height=\"26\" rx=\"13\" fill=\"#2f6bff\"/><path d=\"M-18 22 H-8 L-3 14 L4 30 L9 22 H18\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"22\" cy=\"14\" r=\"3\" fill=\"#ffffff\"/></g></svg>", "paw": "<svg viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#DBE7FF\"/><g fill=\"#2F6BFF\"><ellipse cx=\"28\" cy=\"42\" rx=\"8\" ry=\"11\"/><ellipse cx=\"42\" cy=\"26\" rx=\"8\" ry=\"11\"/><ellipse cx=\"58\" cy=\"26\" rx=\"8\" ry=\"11\"/><ellipse cx=\"72\" cy=\"42\" rx=\"8\" ry=\"11\"/><path d=\"M50 48C63 48 74 60 74 70C74 80 64 82 50 80C36 82 26 80 26 70C26 60 37 48 50 48Z\"/></g></svg>"};
+var IC={
+home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+map:'<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+diet:'<path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v8M9 3v8M17 3c-2 2-3 5-3 8h3v10"/>',
+vet:'<path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/><path d="M12 8v6M9 11h6"/>',
+store:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+paw:'<circle cx="6" cy="11" r="2"/><circle cx="10" cy="6.5" r="2"/><circle cx="14" cy="6.5" r="2"/><circle cx="18" cy="11" r="2"/><path d="M12 12c3 0 5.5 3 5.5 5.2 0 1.8-1.7 2.3-3 2-1-.3-1.7-.5-2.5-.5s-1.5.2-2.5.5c-1.300.3-3-.2-3-2C6.500 15 9 12 12 12z"/>',
+note:'<path d="M5 3h14v18H5z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+gear:'<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.300l2-1.500-2-3.400-2.300.9a7 7 0 0 0-2.200-1.300L14 3h-4l-.4 2.400a7 7 0 0 0-2.200 1.300l-2.300-.9-2 3.400 2 1.500A7 7 0 0 0 5 12c0 .4 0 .9.100 1.300l-2 1.500 2 3.400 2.300-.9a7 7 0 0 0 2.200 1.300L10 21h4l.4-2.400a7 7 0 0 0 2.200-1.300l2.300.9 2-3.400-2-1.500c.1-.4.100-.9.100-1.300z"/>',
+lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+call:'<path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+nav:'<path d="M3 11l18-8-8 18-2-8z"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+check:'<path d="M5 12.500l4.500 4.500L19 7.500"/>',
+bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+bat:'<rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2"/>'
+};
+function ic(n){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>';}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function $(id){return document.getElementById(id);}
+
+/* ---------- sample data (from the teammate's app) ---------- */
+var VETS=[
+{name:'Sneh Pet HosPETaL',doc:'Dr. Hiren Thakkar',addr:'104, Trinity Complex, Hebatpur Road, Thaltej, Ahmedabad, GJ 380059',ph:'+91 79000 55050',hrs:'Mon–Sun: 10:00 AM – 8:00 PM',rate:'4.8',rev:'1,343',area:'Thaltej',tag:'Top rated · Thaltej'},
+{name:'AVS Veterinary Hospital',doc:'Dr. Deepika Rishi',addr:'Mansi Circle, Millenium Plaza, Judges Bunglow Road, Opp. Swaminarayan Mandir, Vastrapur, Ahmedabad',ph:'+91 85115 65419',hrs:'Mon–Sun: 9:00 AM – 9:00 PM',rate:'4.8',rev:'424',area:'Vastrapur',tag:'Vastrapur'},
+{name:'Paws Universe Super Speciality Veterinary Hospital',doc:'Multi-specialist team',addr:'Ground Floor, House D & G, Colonnade-2, Rajpath Rangoli Road, Bodakdev, Ahmedabad',ph:'+91 99130 00853',hrs:'Open 24 hours (Mon–Sun)',rate:'4.6',rev:'281',area:'Bodakdev',tag:'24/7 · Bodakdev'},
+{name:'Pets & Paws Veterinary Hospital',doc:'Veterinary care team',addr:'20–21, Amrapali Axiom, Besides Vakil Bridge, Ambli–Bopal Road, Ahmedabad',ph:'+91 98246 26507',hrs:'Mon–Sat: 9:00 AM – 8:00 PM · Sun: 9:00 AM – 12:00 PM',rate:'4.6',rev:'445',area:'Ambli–Bopal',tag:'Ambli–Bopal'},
+{name:'PETCLANS Veterinary Hospital',doc:'Dr. Dhruv Patel',addr:'147, First Floor, Shaligram Prime, Safal Parisar Road, Opp. Merigold Complex, South Bopal, Ahmedabad 380058',ph:'+91 90237 00763',hrs:'Mon–Sun: 9:00 AM – 8:30 PM',rate:'5.0',rev:'196',area:'South Bopal',tag:'South Bopal'}];
+var STORES=[
+{name:'JUSTDOGS | Nehrunagar (Store & Spa)',area:'Nehrunagar',addr:'1st Floor, S. R. House, Surendra Mangaldas Rd, Near Bikanerwala, Ahmedabad 380015',ph:'+91 99747 75111',hrs:'Mon–Sun: 9:30 AM – 10:00 PM',rate:'4.6',rev:'1,594'},
+{name:'JUSTDOGS | Bodakdev',area:'Bodakdev',addr:'Springfield, 51, Judges Bunglow Road, Near Aakash Tower, Bodakdev, Ahmedabad',ph:'+91 85119 42111',hrs:'Mon–Sun: 9:30 AM – 9:30 PM',rate:'4.7',rev:'338'},
+{name:'Heads Up For Tails (HUFT) — CG Road',area:'CG Road',addr:'Shop No. 2 & 3, 3rd Eye Three, Opp. Induben Khakhrawala, CG Road, Ahmedabad',ph:'+91 82912 15831',hrs:'Mon–Sun: 10:00 AM – 10:00 PM',rate:'4.9',rev:'1,029'},
+{name:'Heads Up For Tails (HUFT) — Motera',area:'Motera',addr:'Shop 19A–19B–20, Central by Sangath IPL, Next to PVR Cinemas, Motera, Ahmedabad',ph:'+91 82910 34297',hrs:'Mon–Sun: 10:00 AM – 10:00 PM',rate:'4.9',rev:'967'},
+{name:'Zigly Pet Care — Shyamal Cross Road',area:'Shyamal',addr:'Shop No. 6, Iconic, Shyamal Cross Road, Nearby LG Showroom, Ahmedabad 380015',ph:'+91 80452 62326',hrs:'Mon–Sun: 10:00 AM – 9:00 PM',rate:'4.8',rev:'347'},
+{name:'Zigly Pet Care — Vastrapur',area:'Vastrapur',addr:'Shop 4, Sigma-2, Sunrise Park Rd, Opp. Himalaya Mall, Vastrapur, Ahmedabad 380015',ph:'+91 80712 65281',hrs:'Mon–Sun: 10:00 AM – 9:00 PM',rate:'4.8',rev:'253'},
+{name:'Sneh Pet Store & Spa',area:'Thaltej',addr:'103, Trinity Complex, Hebatpur Road, Thaltej, Ahmedabad 380059',ph:'+91 92272 61188',hrs:'Mon–Sun: 10:00 AM – 8:00 PM',rate:'4.9',rev:'445'},
+{name:'PANDYA PETS',area:'Chandkheda',addr:'D. No. G39, New CG Road, Kalpana Nagar, Chandkheda, Ahmedabad 382424',ph:'+91 98986 20338',hrs:'Mon–Sun: 9:00 AM – 9:00 PM',rate:'4.4',rev:'1,203'},
+{name:'Unnati Aquarium & Pet Shop',area:'Naranpura',addr:'Shop No. A/1/6, Bhadreshwar Apt, Ankur Road, Naranpura, Ahmedabad 380013',ph:'+91 99985 58835',hrs:'Mon–Sat: 10:00 AM – 9:00 PM · Sun: 10:00 AM – 7:00 PM',rate:'4.4',rev:'689'},
+{name:'Shree Sai Pets',area:'Bapunagar',addr:'S.K. Complex, India Colony Road, Opp. Navdeep Medical, Bapunagar, Ahmedabad 380024',ph:'+91 84603 06678',hrs:'Mon–Sun: 9:00 AM – 9:00 PM',rate:'4.7',rev:'189'}];
+/* stylised map pins: [x,y] in a 340 box, not to scale */
+var VPIN=[[78,92],[250,205],[118,230],[60,285],[40,318]];
+var SPIN=[[270,230],[130,160],[205,140],[255,60],[215,250],[230,170],[96,75],[285,38],[238,120],[318,150]];
+
+var S={
+ pro:false,tab:'home',pid:'p1',vetArea:'All',storeArea:'All',mood:'Happy & Playful',app:4,
+ walking:false,alerted:false,radius:800,pos:{x:0,y:0},
+ owner:{name:'Tirth Joshi',phone:'+91 98000 12345',email:'tirth@pawpulse.in',city:'Ahmedabad · Gujarat',emerg:'Partner clinic: Sneh Pet HosPETaL'},
+ pets:[
+ {id:'p1',name:'Max',sp:'dog',breed:'Golden Retriever',age:'3 yrs',wt:28.5,band:'PP-BB-0104',hr:92,spo2:98,temp:38.4,steps:4820,bat:84,
+  meals:[{id:'a1',time:'08:00 AM',name:'High-protein dry kibble + warm water',kcal:480,done:true},{id:'a2',time:'01:30 PM',name:'Boiled chicken & rice bowl',kcal:320,done:false},{id:'a3',time:'07:30 PM',name:'Evening kibble + omega-3 oil',kcal:350,done:false}],
+  meds:[{id:'b1',name:'Multivitamin chew',dose:'1 chew after breakfast',done:true},{id:'b2',name:'Joint support omega',dose:'5 ml with dinner',done:false}],
+  fb:[{date:'Today, 09:15 AM',mood:'Happy & Playful',app:5,note:'Energetic morning walk around Vastrapur; normal coat temperature.'}]},
+ {id:'p2',name:'Luna',sp:'cat',breed:'Persian mix',age:'2 yrs',wt:4.2,band:'PP-BB-0118',hr:148,spo2:99,temp:38.6,steps:1940,bat:71,
+  meals:[{id:'a1',time:'08:30 AM',name:'Wet salmon pouch',kcal:110,done:true},{id:'a2',time:'06:30 PM',name:'Indoor hairball control kibble',kcal:140,done:false}],
+  meds:[],
+  fb:[{date:'Yesterday',mood:'Calm & Rested',app:4,note:'Slept peacefully all afternoon; drank fresh water.'}]}
+ ]};
+S.pets.forEach(function(p){p.hrS=[];p.acS=[];for(var i=0;i<40;i++){p.hrS.push(p.hr+Math.sin(i/4)*3);p.acS.push(30+Math.sin(i/3)*10);}});
+function pet(){for(var i=0;i<S.pets.length;i++)if(S.pets[i].id===S.pid)return S.pets[i];return S.pets[0];}
+function av(p,c){var k=p.sp==='dog'?AV.dog:p.sp==='cat'?AV.cat:p.sp==='rabbit'?AV.bunny:AV.paw;return '<span class="av '+(c||'')+'">'+k+'</span>';}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on');},2600);}
+try{var _x=window.localStorage;}catch(e){} /* no persistence used: state lives in memory only */
+
+/* ---------- tabs ---------- */
+var TABS=[['home','Home','home'],['map','Map','map'],['diet','Diet','diet'],['vets','Vets','vet'],['stores','Stores','store']];
+function renderTabs(){
+ var h='';TABS.forEach(function(t){h+='<button data-tab="'+t[0]+'" class="'+(S.tab===t[0]?'on':'')+'"'+(S.tab===t[0]?' aria-current="page"':'')+'>'+ic(t[2])+'<span>'+t[1]+'</span></button>';});
+ var mo=(S.tab==='pets'||S.tab==='feedback');
+ h+='<button data-act="more" class="'+(mo?'on':'')+'" aria-haspopup="dialog">'+ic('more')+'<span>More</span></button>';
+ $('tabs').innerHTML=h;
+}
+function go(t){
+ S.tab=t;
+ var vs=document.querySelectorAll('.view');for(var i=0;i<vs.length;i++)vs[i].classList.remove('on');
+ var v=$('v-'+t);render(t);v.classList.add('on');$('main').scrollTop=0;renderTabs();closeSheet();
+}
+function render(t){({home:rHome,map:rMap,diet:rDiet,vets:rVets,stores:rStores,pets:rPets,feedback:rFeedback})[t]();}
+function setPlan(p){
+ S.pro=p;$('planBtn').textContent=p?'Pro trial':'Free';$('planBtn').classList.toggle('pro',p);
+ if(!p){S.walking=false;S.alerted=false;S.pos={x:0,y:0};}
+ render(S.tab);toast(p?'Pro trial on · demo only, no payment':'Back on the Free plan');
+ if($('sheet').classList.contains('on')&&sheetName==='settings')openSheet('settings');
+}
+
+/* ---------- Home ---------- */
+function rHome(){
+ var p=pet(),sw='';
+ S.pets.forEach(function(q){sw+='<button data-pet="'+q.id+'" class="'+(q.id===S.pid?'on':'')+'" aria-pressed="'+(q.id===S.pid)+'">'+av(q,'s')+esc(q.name)+'</button>';});
+ sw+='<button data-act="addpet" aria-label="Add pet" style="padding:2px 14px"><span style="width:44px;height:44px;display:flex;align-items:center;justify-content:center">'+ic('plus')+'</span></button>';
+ $('v-home').innerHTML=
+ '<div style="margin-bottom:12px"><span class="pill"><i></i>Concept demo · simulated data</span></div><div class="card hero"><div class="hrow">'+av(p)+'<div><h2>'+esc(p.name)+'</h2><div class="sub">'+esc(p.breed)+' · '+esc(p.age)+' · '+p.wt+' kg</div><div class="sub">Band '+esc(p.band)+'</div></div></div>'+
+ '<div class="chips"><span class="chip" id="stBand">● Band connected</span><span class="chip" id="stAct">Resting</span><span class="chip" id="stBat">Battery '+p.bat+'%</span></div>'+
+ '<div class="switch" role="group" aria-label="Choose pet">'+sw+'</div></div>'+
+ '<div class="card"><div class="vh" style="margin:0"><h3>Live BioBand stream</h3><span class="pill"><i class="dot" style="width:7px;height:7px"></i>Simulated</span></div>'+
+ '<div class="live"><span class="big" id="hrNow">'+Math.round(p.hr)+'</span><span class="sub">bpm · heart rate trend</span></div>'+
+ '<svg class="chart" id="chart" viewBox="0 0 320 130" preserveAspectRatio="none" role="img" aria-label="Simulated heart rate and activity chart"><defs><linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F6BFF" stop-opacity=".28"/><stop offset="1" stop-color="#2F6BFF" stop-opacity="0"/></linearGradient></defs>'+
+ '<g stroke="#DBE7FF" stroke-width="1"><path d="M0 32H320M0 65H320M0 98H320"/></g><path id="chA" fill="url(#gA)"/><path id="chH" fill="none" stroke="#2F6BFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path id="chC" fill="none" stroke="#0A2FA8" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/></svg>'+
+ '<div class="leg"><span><b style="background:#2F6BFF"></b>Heart rate</span><span><b style="background:#0A2FA8"></b>Activity</span></div>'+
+ '<p class="note">Heart rate, SpO₂ and temperature are simulated random values for this concept demo. Not a medical device; trends only, no diagnosis.</p></div>'+
+ '<div class="grid2" style="margin-bottom:14px">'+
+ '<div class="tile"><div class="k">Steps today</div><div class="v" id="tSteps">'+p.steps.toLocaleString()+'</div><small>simulated</small></div>'+
+ '<div class="tile"><div class="k">Battery</div><div class="v" id="tBat">'+p.bat+'%</div><small>~'+Math.round(p.bat*0.6)+' h left (demo)</small></div>'+
+ '<div class="tile"><div class="k">SpO₂ (simulated)</div><div class="v" id="tSpo">'+Math.round(p.spo2)+'%</div><small>trend steady</small></div>'+
+ '<div class="tile"><div class="k">Temp (simulated)</div><div class="v" id="tTmp">'+p.temp.toFixed(1)+'°C</div><small>trend steady</small></div></div>'+
+ '<div class="card" style="min-height:150px"><h3>Wellness trend notes</h3><p class="sub">Gentle pattern notes from the simulated stream. Not a diagnosis.</p>'+
+ '<div class="tile" style="margin-top:10px"><b>Activity pattern</b><small>Most active in the morning; plan the evening walk after 6 PM and keep water handy.</small></div>'+
+ (S.pro?'':'<div class="lock">'+ic('lock')+'<b>Pro feature</b><p>Unlock trend notes and the live map in the Pro trial.</p><button class="btn" data-act="trial">Start Pro trial</button></div>')+'</div>'+
+ '<div class="card"><h3>Free vs Pro</h3><div class="cmp"><div class="f"><h4>Free</h4><ul><li>Vitals snapshot</li><li>Diet &amp; medicine lists</li><li>Vets &amp; stores</li><li>Daily feedback log</li></ul></div><div class="p"><h4>Pro (demo)</h4><ul><li>Live GPS map &amp; geofence</li><li>Trend notes</li><li>Calorie &amp; water optimizer</li><li>Multi-pet sync</li></ul></div></div>'+
+ '<button class="btn wide '+(S.pro?'sec':'')+'" style="margin-top:12px" data-act="settings">'+(S.pro?'Manage plan':'Compare &amp; start Pro trial')+'</button><p class="note">Trial is a demo toggle. No payments, accounts or data sent.</p></div>';
+ drawChart();
+}
+function pathFor(a,lo,hi,h){var s='';for(var i=0;i<a.length;i++){var x=i*(320/(a.length-1)),y=h-(a[i]-lo)/(hi-lo)*(h-16)-8;s+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}return s;}
+function drawChart(){
+ var p=pet(),h=$('chH');if(!h)return;
+ var base=p.sp==='cat'?145:p.sp==='dog'?92:p.sp==='rabbit'?180:120;
+ var d=pathFor(p.hrS,base-14,base+16,130);
+ h.setAttribute('d',d);$('chA').setAttribute('d',d+'L320 130L0 130Z');
+ $('chC').setAttribute('d',pathFor(p.acS,0,100,130));
+}
+function rnd(a,b){return a+Math.random()*(b-a);}
+function tick(){
+ S.pets.forEach(function(p){
+  var base=p.sp==='cat'?145:p.sp==='dog'?92:p.sp==='rabbit'?180:120;
+  var walk=(p.id===S.pid&&S.walking);
+  var ac=Math.max(5,Math.min(95,p.acS[p.acS.length-1]+rnd(-9,9)+(walk?6:0)));
+  p.hr=Math.max(base-18,Math.min(base+40,p.hr+rnd(-3,3)+(ac>55?1.5:-0.8)));
+  p.spo2=Math.max(96,Math.min(100,p.spo2+rnd(-.4,.4)));
+  p.temp=Math.max(38,Math.min(39,p.temp+rnd(-.04,.04)));
+  p.steps+=Math.round(ac/25*rnd(0,2));
+  p.hrS.push(p.hr);p.hrS.shift();p.acS.push(ac);p.acS.shift();
+ });
+ var p=pet();
+ if(S.tab==='home'&&$('hrNow')){
+  $('hrNow').textContent=Math.round(p.hr);$('tSteps').textContent=p.steps.toLocaleString();
+  $('tSpo').textContent=Math.round(p.spo2)+'%';$('tTmp').textContent=p.temp.toFixed(1)+'°C';
+  var a=p.acS[p.acS.length-1];$('stAct').textContent=a>55?'Active':a>30?'Walking':'Resting';drawChart();
+ }
+ if(S.tab==='map'&&S.pro)moveDot();
+}
+setInterval(tick,1000);
+
+/* ---------- Map ---------- */
+function rMap(){
+ var p=pet(),r=S.radius/8;
+ var pins='';VPIN.forEach(function(q,i){pins+='<g transform="translate('+q[0]+' '+q[1]+')"><rect x="-8" y="-8" width="16" height="16" rx="5" fill="#0A2FA8"/><path d="M0-4v8M-4 0h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>';});
+ SPIN.forEach(function(q){pins+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="6" fill="#5B8BFF" stroke="#fff" stroke-width="2"/>';});
+ var svg='<svg class="map" id="mapSvg" viewBox="0 0 340 340" role="img" aria-label="Stylised map with the pet position and a safe zone circle"><rect width="340" height="340" fill="#EAF1FF"/>'+
+ '<path d="M-10 250C60 215 110 270 190 235S300 190 350 215L350 255C300 235 240 280 190 275S60 255-10 290Z" fill="#DBE7FF"/>'+
+ '<rect x="20" y="20" width="70" height="50" rx="14" fill="#DBE7FF"/><rect x="240" y="270" width="80" height="50" rx="14" fill="#DBE7FF"/>'+
+ '<g stroke="#fff" stroke-width="11" stroke-linecap="round" fill="none"><path d="M0 110H340"/><path d="M0 190C100 175 200 205 340 180"/><path d="M110 0V340"/><path d="M230 0C240 120 215 220 235 340"/><path d="M0 40L340 300"/></g>'+
+ '<g stroke="#CFE0FF" stroke-width="1.5" fill="none"><path d="M0 110H340"/><path d="M110 0V340"/></g>'+pins+
+ '<g id="mapPet" style="display:'+(S.pro?'block':'none')+'"><circle id="geo" cx="170" cy="170" r="'+r+'" fill="rgba(47,107,255,.12)" stroke="#2F6BFF" stroke-width="2.5" stroke-dasharray="7 5"/>'+
+ '<g id="dotG"><circle id="dotHalo" r="16" fill="rgba(47,107,255,.25)"/><circle id="dotC" r="9" fill="#2F6BFF" stroke="#fff" stroke-width="3"/></g></g></svg>';
+ var info='<div class="grid2" style="margin-top:12px"><div class="tile"><div class="k">Geofence</div><div class="v" style="font-size:17px" id="geoSt">Inside safe zone</div></div><div class="tile"><div class="k">Position (simulated)</div><div class="v" style="font-size:14px;font-family:var(--fb)" id="geoPos">–</div></div></div>';
+ var ctl='<div style="margin-top:12px"><label for="rad">Safe zone radius: <b id="radL">'+S.radius+' m</b></label><input id="rad" type="range" min="300" max="1200" step="100" value="'+S.radius+'" style="min-height:44px;padding:0"></div>'+
+ '<div class="act"><button class="btn" id="walkBtn" data-act="walk">'+(S.walking?'Pause walk':'Simulate walk')+'</button><button class="btn sec" data-act="reset">Reset position</button></div>';
+ $('v-map').innerHTML='<div class="vh"><h2>Live GPS · '+esc(p.name)+'</h2></div><div class="alert" id="geoAlert" role="alert"></div>'+
+ '<div class="card" style="padding:10px"><div style="position:relative">'+svg+
+ (S.pro?'':'<div class="lock" style="border-radius:18px">'+ic('lock')+'<b style="font:700 20px var(--fh)">Live GPS is a Pro feature</b><p>See '+esc(p.name)+' on a live map and get an alert if they leave the safe zone.</p><button class="btn" data-act="trial">Start Pro trial</button></div>')+
+ '</div>'+(S.pro?info+ctl:'')+'<p class="note">Stylised map, not to scale. Position is simulated; pins are the team\'s vet (cross) and store (dot) listings.</p></div>';
+ if(S.pro){var rg=$('rad');rg.addEventListener('input',function(){S.radius=+rg.value;$('radL').textContent=S.radius+' m';$('geo').setAttribute('r',S.radius/8);moveDot(true);});moveDot(true);}
+}
+function moveDot(still){
+ if(!$('dotG'))return;
+ if(!still){
+  if(S.walking){S.pos.x=Math.min(1250,S.pos.x+150);S.pos.y=Math.sin(S.pos.x/260)*140;}
+  else if(!S.alerted){S.pos.x+=rnd(-35,35);S.pos.y+=rnd(-35,35);S.pos.x=Math.max(-300,Math.min(300,S.pos.x));S.pos.y=Math.max(-300,Math.min(300,S.pos.y));}
+ }
+ var X=170+S.pos.x/8,Y=170+S.pos.y/8;
+ $('dotG').setAttribute('transform','translate('+X.toFixed(1)+' '+Y.toFixed(1)+')');
+ var dist=Math.sqrt(S.pos.x*S.pos.x+S.pos.y*S.pos.y),out=dist>S.radius;
+ var st=$('geoSt');st.textContent=out?'Outside safe zone':'Inside safe zone';st.style.color=out?'#C0262B':'';
+ $('geoPos').textContent=(23.0360+(-S.pos.y)/111000).toFixed(4)+', '+(72.5294+S.pos.x/102000).toFixed(4);
+ var al=$('geoAlert');
+ if(out){al.classList.add('on');al.textContent='⚠ '+pet().name+' left the safe zone ('+Math.round(dist)+' m from home). Simulated alert.';
+  if(!S.alerted){S.alerted=true;toast(pet().name+' left the safe zone');}}
+ else{al.classList.remove('on');S.alerted=false;}
+}
+
+/* ---------- Diet ---------- */
+function optimizer(p){
+ var f={dog:40,cat:58,rabbit:55,other:45}[p.sp]||45;
+ var act=p.acS.reduce(function(a,b){return a+b;},0)/p.acS.length;
+ var kcal=Math.round(p.wt*f*(act>45?1.08:1)),water=(p.wt*0.055*(act>45?1.1:1)).toFixed(1);
+ return {kcal:kcal,water:water};
+}
+function rDiet(){
+ var p=pet(),tot=0,fed=0;p.meals.forEach(function(m){tot+=m.kcal;if(m.done)fed+=m.kcal;});
+ var pct=tot?fed/tot:0,C=2*Math.PI*44,o=optimizer(p);
+ var ml='';p.meals.forEach(function(m){ml+='<div class="row '+(m.done?'done':'')+'"><button class="tog '+(m.done?'on':'')+'" data-meal="'+m.id+'" role="checkbox" aria-checked="'+m.done+'" aria-label="Fed: '+esc(m.name)+'">'+ic('check')+'</button><div class="tx"><b>'+esc(m.name)+'</b><span>'+esc(m.time)+' · '+m.kcal+' kcal</span></div></div>';});
+ var dl='';p.meds.forEach(function(m){dl+='<div class="row '+(m.done?'done':'')+'"><button class="tog '+(m.done?'on':'')+'" data-med="'+m.id+'" role="checkbox" aria-checked="'+m.done+'" aria-label="Given: '+esc(m.name)+'">'+ic('check')+'</button><div class="tx"><b>'+esc(m.name)+'</b><span>'+esc(m.dose)+'</span></div></div>';});
+ if(!p.meds.length)dl='<p class="sub" style="padding:8px 0">No medicines added for '+esc(p.name)+'.</p>';
+ $('v-diet').innerHTML='<div class="vh"><h2>Diet &amp; medicine</h2>'+av(p,'s')+'</div>'+
+ '<div class="card"><div class="hrow"><svg class="ring" viewBox="0 0 110 110" role="img" aria-label="'+fed+' of '+tot+' kcal fed"><circle class="bg" cx="55" cy="55" r="44"/><circle class="fg" cx="55" cy="55" r="44" stroke-dasharray="'+(C*pct).toFixed(1)+' '+C.toFixed(1)+'"/><text x="55" y="58">'+Math.round(pct*100)+'%</text><text class="s" x="55" y="73">of meals</text></svg>'+
+ '<div><h3>'+esc(p.name)+'\'s day</h3><div class="sub"><b style="color:var(--d)">'+fed+'</b> / '+tot+' kcal fed</div></div></div>'+ml+
+ '<form id="mealF" style="margin-top:12px"><label for="mT">Add a meal</label><div class="two"><input id="mT" placeholder="Time, e.g. 9:00 PM" required><input id="mK" type="number" inputmode="numeric" min="10" max="2000" placeholder="kcal" required></div><input id="mN" placeholder="Food item" required style="margin-top:8px"><button class="btn wide" style="margin-top:10px">'+ic('plus')+'Add meal</button></form></div>'+
+ '<div class="card"><h3>Medicine checklist</h3>'+dl+
+ '<form id="medF" style="margin-top:10px"><input id="dN" placeholder="Medicine or supplement" required><input id="dD" placeholder="Dose &amp; timing" required style="margin-top:8px"><button class="btn wide dark" style="margin-top:10px">'+ic('plus')+'Add medicine</button></form><p class="note">Follow your vet\'s advice for any medicine.</p></div>'+
+ '<div class="card" style="min-height:190px"><h3>Calorie &amp; hydration optimizer</h3><span class="pill">demo logic</span>'+
+ '<div class="grid2" style="margin-top:10px"><div class="tile"><div class="k">Suggested energy</div><div class="v">'+o.kcal.toLocaleString()+'</div><small>kcal / day</small></div><div class="tile"><div class="k">Suggested water</div><div class="v">'+o.water+' L</div><small>per day</small></div></div>'+
+ '<p class="note">Simple rule: weight × species factor, +8% when recent activity is high; water ≈ 55 ml/kg. Illustrative only, not veterinary advice.</p>'+
+ (S.pro?'':'<div class="lock">'+ic('lock')+'<b>Pro feature</b><p>Personal calorie and water targets.</p><button class="btn" data-act="trial">Start Pro trial</button></div>')+'</div>';
+ $('mealF').addEventListener('submit',function(e){e.preventDefault();p.meals.push({id:'m'+Date.now(),time:$('mT').value.trim(),name:$('mN').value.trim(),kcal:Math.max(10,Math.min(2000,+$('mK').value||0)),done:false});rDiet();toast('Meal added');});
+ $('medF').addEventListener('submit',function(e){e.preventDefault();p.meds.push({id:'d'+Date.now(),name:$('dN').value.trim(),dose:$('dD').value.trim(),done:false});rDiet();toast('Medicine added');});
+}
+
+/* ---------- Vets / Stores ---------- */
+function mapsUrl(x){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.name+', '+x.addr);}
+function tel(x){return 'tel:'+x.ph.replace(/[^+\d]/g,'');}
+function listing(x,tag){return '<div class="card vet"><span class="tag">'+esc(tag)+'</span><h3>'+esc(x.name)+'</h3>'+(x.doc?'<div class="meta">'+esc(x.doc)+'</div>':'')+
+ '<div class="meta"><span class="rate">★ '+x.rate+'</span> · '+x.rev+' reviews</div><div class="meta">'+esc(x.addr)+'</div><div class="meta">'+esc(x.hrs)+'</div>'+
+ '<div class="act"><a class="btn" href="'+tel(x)+'">'+ic('call')+'Call</a><a class="btn sec" href="'+mapsUrl(x)+'" target="_blank" rel="noopener">'+ic('nav')+'Directions</a></div></div>';}
+function chipsHtml(list,cur,key){var h='<div class="scroll-x" role="group" aria-label="Filter by area">';list.forEach(function(a){h+='<button class="fchip '+(a===cur?'on':'')+'" data-'+key+'="'+esc(a)+'" aria-pressed="'+(a===cur)+'">'+esc(a)+'</button>';});return h+'</div>';}
+var FOOT='<p class="foot">Listings from the team\'s research; verify details before relying on them.</p>';
+function rVets(){
+ var areas=['All'];VETS.forEach(function(v){areas.push(v.area);});
+ var h='<div class="vh"><h2>Ahmedabad vets</h2><span class="pill">'+VETS.length+' listed</span></div>'+chipsHtml(areas,S.vetArea,'varea');
+ VETS.forEach(function(v){if(S.vetArea==='All'||v.area===S.vetArea)h+=listing(v,v.tag);});
+ $('v-vets').innerHTML=h+FOOT;
+}
+function rStores(){
+ var areas=['All'],seen={};STORES.forEach(function(s){if(!seen[s.area]){seen[s.area]=1;areas.push(s.area);}});
+ var h='<div class="vh"><h2>Pet stores</h2><span class="pill">'+STORES.length+' listed</span></div>'+chipsHtml(areas,S.storeArea,'sarea');
+ STORES.forEach(function(s){if(S.storeArea==='All'||s.area===S.storeArea)h+=listing(s,s.area);});
+ $('v-stores').innerHTML=h+FOOT;
+}
+
+/* ---------- Pets ---------- */
+function rPets(){
+ var h='<div class="vh"><h2>My pets</h2><button class="btn sm" data-act="addpet">'+ic('plus')+'Add pet</button></div>';
+ S.pets.forEach(function(p){h+='<div class="card"><div class="pc">'+av(p,'m')+'<div class="tx"><b>'+esc(p.name)+(p.id===S.pid?' · active':'')+'</b><span class="sub">'+esc(p.sp)+' · '+esc(p.breed)+' · '+esc(p.age)+' · '+p.wt+' kg</span></div><button class="del" data-del="'+p.id+'" aria-label="Delete '+esc(p.name)+'">'+ic('trash')+'</button></div>'+
+  (p.id===S.pid?'':'<button class="btn sec wide" style="margin-top:10px" data-pet="'+p.id+'" data-stay="1">Switch to '+esc(p.name)+'</button>')+'</div>';});
+ $('v-pets').innerHTML=h+'<p class="foot">Pets live in memory only; refreshing resets the demo.</p>';
+}
+
+/* ---------- Feedback ---------- */
+function rFeedback(){
+ var p=pet(),moods=['Happy & Playful','Calm & Rested','Low Energy','Needs Vet Check'],mh='',ah='',hh='';
+ moods.forEach(function(m){mh+='<button type="button" data-mood="'+esc(m)+'" class="'+(S.mood===m?'on':'')+'" aria-pressed="'+(S.mood===m)+'">'+esc(m)+'</button>';});
+ for(var i=1;i<=5;i++)ah+='<button type="button" data-app="'+i+'" class="'+(S.app===i?'on':'')+'" aria-pressed="'+(S.app===i)+'">'+i+'</button>';
+ p.fb.forEach(function(f){hh+='<div class="hist"><b>'+esc(f.mood)+'</b> <span class="sub">· appetite '+f.app+'/5</span><div class="sub">'+esc(f.date)+'</div><div>'+esc(f.note)+'</div></div>';});
+ $('v-feedback').innerHTML='<div class="vh"><h2>Daily feedback</h2>'+av(p,'s')+'</div><div class="card"><form id="fbF"><label>How is '+esc(p.name)+' today?</label><div class="mood">'+mh+'</div><label>Appetite (1 low – 5 great)</label><div class="app5">'+ah+'</div>'+
+ '<label for="fbN">Notes</label><textarea id="fbN" required placeholder="Walk, water, coat, anything you noticed…"></textarea><button class="btn wide" style="margin-top:10px">Save today\'s feedback</button><p class="note">A personal log to share with your vet. Not a diagnosis.</p></form></div>'+
+ '<div class="card"><h3>History</h3>'+(hh||'<p class="sub">No entries yet.</p>')+'</div>';
+ $('fbF').addEventListener('submit',function(e){e.preventDefault();var d=new Date(),t=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});p.fb.unshift({date:'Today, '+t,mood:S.mood,app:S.app,note:$('fbN').value.trim()});rFeedback();toast('Feedback saved');});
+}
+
+/* ---------- Sheets ---------- */
+var sheetName='';
+function openSheet(n){
+ sheetName=n;var h='<div class="grab"></div>';
+ if(n==='more'){h+='<h2>More</h2><div class="mlist"><button data-go="pets">'+ic('paw')+'My pets</button><button data-go="feedback">'+ic('note')+'Daily feedback</button><button data-act="settings">'+ic('gear')+'Settings &amp; Pro trial</button></div>';}
+ else if(n==='settings'){var o=S.owner;
+  h+='<h2>Plan &amp; settings</h2><div class="seg" role="group" aria-label="Plan"><button data-plan="free" class="'+(S.pro?'':'on')+'">Free</button><button data-plan="pro" class="'+(S.pro?'on':'')+'">Pro trial</button></div>'+
+  '<p class="sub">Pro trial unlocks the live map, trend notes and the calorie &amp; water optimizer. It is a demo toggle: no payments, no accounts, nothing stored or sent.</p>'+
+  '<h3 style="margin:16px 0 8px;font-size:18px">Guardian (sample)</h3><form id="ownF"><div class="f"><label for="oN">Name</label><input id="oN" value="'+esc(o.name)+'" required></div><div class="f"><label for="oP">Phone</label><input id="oP" type="tel" value="'+esc(o.phone)+'"></div><div class="f"><label for="oE">Email</label><input id="oE" type="email" value="'+esc(o.email)+'"></div><div class="f"><label for="oC">City &amp; area</label><input id="oC" value="'+esc(o.city)+'"></div><div class="f"><label for="oX">Emergency contact</label><input id="oX" value="'+esc(o.emerg)+'"></div><button class="btn wide">Save</button></form>';}
+ else if(n==='addpet'){
+  h+='<h2>Add a pet</h2><div style="display:flex;justify-content:center;margin-bottom:10px" id="apAv"><span class="av">'+AV.bunny+'</span></div><form id="apF"><div class="f"><label for="aN">Name</label><input id="aN" required placeholder="e.g. Biscuit"></div>'+
+  '<div class="two"><div class="f"><label for="aS">Species</label><select id="aS"><option value="dog">Dog</option><option value="cat">Cat</option><option value="rabbit" selected>Rabbit</option><option value="other">Other</option></select></div><div class="f"><label for="aB">Breed</label><input id="aB" placeholder="Optional"></div></div>'+
+  '<div class="two"><div class="f"><label for="aA">Age</label><input id="aA" placeholder="e.g. 1 yr" required></div><div class="f"><label for="aW">Weight (kg)</label><input id="aW" type="number" inputmode="decimal" step="0.1" min="0.1" max="90" required></div></div>'+
+  '<div class="f"><label for="aI">BioBand ID</label><input id="aI" placeholder="PP-BB-0109"></div><button class="btn wide">Create pet profile</button></form>';}
+ $('sheet').innerHTML=h;$('sheet').classList.add('on');$('scrim').classList.add('on');
+ if(n==='addpet'){$('aS').addEventListener('change',function(){var k=$('aS').value;$('apAv').innerHTML='<span class="av">'+(k==='dog'?AV.dog:k==='cat'?AV.cat:k==='rabbit'?AV.bunny:AV.paw)+'</span>';});
+  $('apF').addEventListener('submit',function(e){e.preventDefault();var sp=$('aS').value,w=+$('aW').value||1,np={id:'p'+Date.now(),name:$('aN').value.trim(),sp:sp,breed:$('aB').value.trim()||'Mixed',age:$('aA').value.trim(),wt:w,band:$('aI').value.trim()||'PP-BB-'+String(Math.floor(rnd(1000,9999))),hr:sp==='dog'?92:sp==='cat'?145:120,spo2:98,temp:38.5,steps:0,bat:100,meals:[],meds:[],fb:[]};
+   np.hrS=[];np.acS=[];for(var i=0;i<40;i++){np.hrS.push(np.hr);np.acS.push(25);}S.pets.push(np);S.pid=np.id;closeSheet();go(S.tab==='pets'?'pets':'home');toast(np.name+' added');});}
+ if(n==='settings')$('ownF').addEventListener('submit',function(e){e.preventDefault();S.owner={name:$('oN').value,phone:$('oP').value,email:$('oE').value,city:$('oC').value,emerg:$('oX').value};toast('Guardian details saved (in memory only)');});
+}
+function closeSheet(){$('sheet').classList.remove('on');$('scrim').classList.remove('on');sheetName='';}
+
+/* ---------- events ---------- */
+document.addEventListener('click',function(e){
+ var b=e.target.closest('button,a');if(!b)return;
+ var d=b.dataset;
+ if(d.tab){go(d.tab);return;}
+ if(d.go){go(d.go);return;}
+ if(d.pet){S.pid=d.pet;S.pos={x:0,y:0};S.walking=false;S.alerted=false;render(S.tab);if(!d.stay)toast(pet().name+' selected');else toast('Now showing '+pet().name);return;}
+ if(d.meal){var m=pet().meals.filter(function(x){return x.id===d.meal;})[0];m.done=!m.done;rDiet();return;}
+ if(d.med){var q=pet().meds.filter(function(x){return x.id===d.med;})[0];q.done=!q.done;rDiet();return;}
+ if(d.varea){S.vetArea=d.varea;rVets();return;}
+ if(d.sarea){S.storeArea=d.sarea;rStores();return;}
+ if(d.mood){S.mood=d.mood;rFeedback();return;}
+ if(d.app){S.app=+d.app;rFeedback();return;}
+ if(d.plan){setPlan(d.plan==='pro');return;}
+ if(d.del){if(S.pets.length<2){toast('Keep at least one pet in the demo');return;}
+  var pp=S.pets.filter(function(x){return x.id===d.del;})[0];if(!window.confirm('Delete '+pp.name+'?'))return;
+  S.pets=S.pets.filter(function(x){return x.id!==d.del;});if(S.pid===d.del)S.pid=S.pets[0].id;rPets();toast(pp.name+' removed');return;}
+ switch(d.act){
+  case 'more':openSheet('more');break;
+  case 'settings':openSheet('settings');break;
+  case 'addpet':openSheet('addpet');break;
+  case 'trial':setPlan(true);break;
+  case 'walk':S.walking=!S.walking;$('walkBtn').textContent=S.walking?'Pause walk':'Simulate walk';break;
+  case 'reset':S.walking=false;S.alerted=false;S.pos={x:0,y:0};$('walkBtn').textContent='Simulate walk';moveDot(true);break;
+ }
+});
+$('scrim').addEventListener('click',closeSheet);
+$('planBtn').addEventListener('click',function(){openSheet('settings');});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet();});
+go('home');
+</script>
+</body>
+</html>
