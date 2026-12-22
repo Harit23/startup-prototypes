@@ -162,6 +162,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--p);outline:0;box-shad
 
 /* ===== WEB LAYOUT (desktop browsers): sidebar + wide content ===== */
 .webonly{display:none}
+nav.tabs .webonly{display:none}
 @media(min-width:960px){
  body{background:var(--w);overflow:hidden}
  .stage{display:block;padding:0;min-height:100%}
@@ -172,7 +173,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--p);outline:0;box-shad
  nav.tabs button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;min-height:48px;padding:0 14px;font-size:15px;border-radius:14px}
  nav.tabs button:hover{background:var(--lb)}
  nav.tabs button svg{width:22px;height:22px}
- nav.tabs .webonly{display:flex}
+ nav.tabs button.webonly{display:flex}
+ nav.tabs div.webonly{display:block}
  nav.tabs .mobonly{display:none}
  nav.tabs .navsep{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t2);padding:16px 14px 6px}
  main{grid-area:main}
@@ -194,6 +196,28 @@ input:focus,select:focus,textarea:focus{border-color:var(--p);outline:0;box-shad
  .view.on{column-count:3}
  #v-home.on,#v-diet.on,#v-pets.on,#v-feedback.on{column-count:2}
  .view{max-width:1360px}
+}
+
+/* ===== UI polish ===== */
+.card{transition:box-shadow .2s,transform .2s,border-color .2s}
+@media(hover:hover){.card:hover{box-shadow:0 10px 26px rgba(10,47,168,.14);border-color:#bcd2ff}}
+nav.tabs button.on{position:relative}
+nav.tabs button.on:after{content:"";position:absolute;top:4px;width:18px;height:3px;border-radius:3px;background:var(--p)}
+.toast{background:rgba(10,47,168,.96);box-shadow:0 10px 28px rgba(10,47,168,.35);border:1px solid rgba(255,255,255,.18)}
+.sheetx{position:absolute;top:10px;right:12px;width:40px;height:40px;border-radius:50%;background:var(--lb);color:var(--d);display:none;align-items:center;justify-content:center;font-size:22px;line-height:1}
+.sheetx:hover{background:var(--sc)}
+.sidefoot{display:none}
+@media(min-width:960px){
+ .sheetx{display:flex}
+ .sheet h2{padding-right:44px}
+ nav.tabs button.on{background:var(--lb);box-shadow:inset 3px 0 0 var(--p);color:var(--d)}
+ nav.tabs button.on:after{display:none}
+ .sidefoot{display:block;margin-top:auto;padding:14px;border-radius:16px;background:var(--lb);font-size:12px;color:var(--t2);line-height:1.45}
+ .sidefoot b{display:block;color:var(--d);font-size:13px;margin-bottom:2px}
+ header.top{box-shadow:0 1px 0 var(--sc),0 6px 18px rgba(10,47,168,.05)}
+ .view .card h3{font-size:19px}
+ .toast{left:auto;right:28px;transform:translate(0,20px);text-align:left}
+ .toast.on{transform:none}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -296,10 +320,11 @@ function renderTabs(){
  h+='<button data-act="more" class="mobonly'+(mo?' on':'')+'" aria-haspopup="dialog">'+ic('more')+'<span>More</span></button>';
  h+='<div class="navsep webonly" aria-hidden="true">Account</div>';
  [['pets','My pets','paw'],['feedback','Daily feedback','note']].forEach(function(t){h+='<button data-tab="'+t[0]+'" class="webonly'+(S.tab===t[0]?' on':'')+'"'+(S.tab===t[0]?' aria-current="page"':'')+'>'+ic(t[2])+'<span>'+t[1]+'</span></button>';});
+ h+='<div class="sidefoot webonly"><b>Concept demo</b>Simulated data. No band yet: values show what the app would display.</div>';
  $('tabs').innerHTML=h;
 }
 function go(t){
- S.tab=t;
+ S.tab=t;$('toast').classList.remove('on');
  var vs=document.querySelectorAll('.view');for(var i=0;i<vs.length;i++)vs[i].classList.remove('on');
  var v=$('v-'+t);render(t);v.classList.add('on');$('main').scrollTop=0;renderTabs();closeSheet();
 }
@@ -477,7 +502,7 @@ function rFeedback(){
 /* ---------- Sheets ---------- */
 var sheetName='';
 function openSheet(n){
- sheetName=n;var h='<div class="grab"></div>';
+ sheetName=n;var h='<div class="grab"></div><button class="sheetx" data-act="closesheet" aria-label="Close">&times;</button>';
  if(n==='more'){h+='<h2>More</h2><div class="mlist"><button data-go="pets">'+ic('paw')+'My pets</button><button data-go="feedback">'+ic('note')+'Daily feedback</button><button data-act="settings">'+ic('gear')+'Settings &amp; Pro trial</button></div>';}
  else if(n==='settings'){var o=S.owner;
   h+='<h2>Plan &amp; settings</h2><div class="seg" role="group" aria-label="Plan"><button data-plan="free" class="'+(S.pro?'':'on')+'">Free</button><button data-plan="pro" class="'+(S.pro?'on':'')+'">Pro trial</button></div>'+
@@ -494,6 +519,7 @@ function openSheet(n){
    np.hrS=[];np.acS=[];for(var i=0;i<40;i++){np.hrS.push(np.hr);np.acS.push(25);}S.pets.push(np);S.pid=np.id;closeSheet();go(S.tab==='pets'?'pets':'home');toast(np.name+' added');});}
  if(n==='settings')$('ownF').addEventListener('submit',function(e){e.preventDefault();S.owner={name:$('oN').value,phone:$('oP').value,email:$('oE').value,city:$('oC').value,emerg:$('oX').value};toast('Guardian details saved (in memory only)');});
 }
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet();});
 function closeSheet(){$('sheet').classList.remove('on');$('scrim').classList.remove('on');sheetName='';}
 
 /* ---------- events ---------- */
@@ -511,9 +537,10 @@ document.addEventListener('click',function(e){
  if(d.app){S.app=+d.app;rFeedback();return;}
  if(d.plan){setPlan(d.plan==='pro');return;}
  if(d.del){if(S.pets.length<2){toast('Keep at least one pet in the demo');return;}
-  var pp=S.pets.filter(function(x){return x.id===d.del;})[0];if(!window.confirm('Delete '+pp.name+'?'))return;
+  var pp=S.pets.filter(function(x){return x.id===d.del;})[0];if(S.pets.length<2){toast('Keep at least one pet');return;}
   S.pets=S.pets.filter(function(x){return x.id!==d.del;});if(S.pid===d.del)S.pid=S.pets[0].id;rPets();toast(pp.name+' removed');return;}
  switch(d.act){
+  case 'closesheet':closeSheet();break;
   case 'more':openSheet('more');break;
   case 'settings':openSheet('settings');break;
   case 'addpet':openSheet('addpet');break;
